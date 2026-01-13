@@ -7,4 +7,5 @@ pool:
 
 steps:
   - powershell: |
-    Write-Host "Hello world"
+      Write-Host "Hello world"
+    displayName: 'Hello'
