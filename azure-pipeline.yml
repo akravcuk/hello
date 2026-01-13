@@ -1,0 +1,11 @@
+trigger:
+- none
+
+pool:
+  name: Default
+
+
+steps:
+  - powershell: |
+    Write-Host "Hello world"
+    DisplayName: Hello from github
