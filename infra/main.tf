@@ -5,6 +5,12 @@ terraform {
         version= "~> 4.1"
     }
   }
+  backend "azurerm" {
+    resource_group_name = "tf-state-rg"
+    storage_account_name = "tfstate911st"
+    container_name = "state"
+    key = "hello.tfstate"
+  }
 }
 
 provider "azurerm" {
