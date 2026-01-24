@@ -10,6 +10,8 @@ terraform {
     storage_account_name = "tfstate911st"
     container_name = "state"
     key = "hello.tfstate"
+
+    use_azuread_auth = true
   }
 }
 
