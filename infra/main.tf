@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     azurerm = {
-        source = "hashicorp/azurerm"
-        version= "~> 4.1"
+      source = "hashicorp/azurerm"
+      version= "~> 4.1"
     }
   }
   backend "azurerm" {
@@ -19,13 +19,11 @@ provider "azurerm" {
   features {}
 }
 
-variable "location" {
-    default = "westeurope"
-    description = "Location for all the resources"
-    type = string
+module "rg_module" {
+  source = "./modules/resource-group.tf"
+
+  location = "westeurope"
+  rg_name = "sandbox-001-rg"
 }
 
-resource "azurerm_resource_group" "rg" {
-  name = "sandbox-001-rg"
-  location = var.location
-}
+
